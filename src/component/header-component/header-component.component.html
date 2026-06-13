@@ -1,0 +1,46 @@
+
+    <header class="header" [class.dark]="themeService.theme() === 'dark'">
+      <div class="container">
+        <!-- Logo / Brand -->
+        <div class="logo">
+          <a routerLink="/" class="brand">MyApp</a>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="nav-links">
+          <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            Dashboard
+          </a>
+          <a routerLink="/profile" routerLinkActive="active">
+            Profile
+          </a>
+            <a routerLink="/users" routerLinkActive="active">Users</a>
+            <a routerLink="/users/search" routerLinkActive="active">Search Users</a>
+
+          <a routerLink="/settings" routerLinkActive="active">
+            Settings
+          </a>
+        </nav>
+
+        
+
+        <!-- User Area -->
+        <div class="user-area">
+          <!-- Theme Toggle (demonstrates theme signal) -->
+          <button class="theme-toggle" (click)="toggleTheme()" aria-label="Toggle theme">
+            {{ themeService.theme() === 'light' ? '🌙' : '☀️' }}
+          </button>
+
+          <!-- Logged-in User Info -->
+          @if (authService.currentUser(); as user) {
+            <div class="user-info">
+              <span class="user-name">{{ user.name }}</span>
+              <span class="user-email">{{ user.email }}</span>
+            </div>
+            <button class="logout-btn" (click)="logout()">Logout</button>
+          } @else {
+            <a routerLink="/login" class="login-link">Login</a>
+          }
+        </div>
+      </div>
+    </header>

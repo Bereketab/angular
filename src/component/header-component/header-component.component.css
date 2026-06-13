@@ -1,0 +1,132 @@
+
+    .header {
+      background: var(--bg-primary, #ffffff);
+      border-bottom: 1px solid var(--border-color, #e0e0e0);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: background 0.3s ease;
+    }
+
+    .header.dark {
+      background: var(--bg-dark, #1e1e2f);
+      border-bottom-color: var(--border-dark, #2d2d3a);
+      color: #e0e0e0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .logo .brand {
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.8;
+    }
+
+    .nav-links a.active {
+      color: #007bff;
+      font-weight: 600;
+    }
+
+    .user-area {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.05);
+    }
+
+    .user-info {
+      text-align: right;
+      line-height: 1.3;
+    }
+
+    .user-name {
+      font-weight: 600;
+      display: block;
+    }
+
+    .user-email {
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .logout-btn, .login-link {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+
+    .logout-btn:hover {
+      background: #c82333;
+    }
+
+    .login-link {
+      background: #007bff;
+    }
+
+    .login-link:hover {
+      background: #0056b3;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+      .user-info {
+        display: none;
+      }
+    }

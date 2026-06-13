@@ -1,0 +1,88 @@
+
+    <div class="profile">
+      <h1>My Profile</h1>
+      
+      @if (authService.currentUser(); as user) {
+        <div class="profile-card">
+          <div class="avatar">
+            <div class="avatar-placeholder">
+              {{ user.name.charAt(0).toUpperCase() }}
+            </div>
+          </div>
+
+          <form (ngSubmit)="saveProfile()" class="profile-form">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input 
+                type="text" 
+                id="name" 
+                [(ngModel)]="profileData.name" 
+                name="name"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input 
+                type="email" 
+                id="email" 
+                [(ngModel)]="profileData.email" 
+                name="email"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="bio">Bio</label>
+              <textarea 
+                id="bio" 
+                [(ngModel)]="profileData.bio" 
+                name="bio"
+                rows="4"
+                placeholder="Tell us about yourself..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="location">Location</label>
+              <input 
+                type="text" 
+                id="location" 
+                [(ngModel)]="profileData.location" 
+                name="location"
+                placeholder="City, Country">
+            </div>
+
+            <div class="form-group">
+              <label for="website">Website</label>
+              <input 
+                type="url" 
+                id="website" 
+                [(ngModel)]="profileData.website" 
+                name="website"
+                placeholder="https://example.com">
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" [disabled]="isSaving()">
+                {{ isSaving() ? 'Saving...' : 'Save Changes' }}
+              </button>
+              @if (saveSuccess()) {
+                <span class="success-message">✓ Profile updated successfully!</span>
+              }
+            </div>
+          </form>
+        </div>
+
+        <div class="account-info">
+          <h3>Account Information</h3>
+          <div class="info-row">
+            <span class="info-label">Member since:</span>
+            <span class="info-value">{{ memberSince }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Account status:</span>
+            <span class="info-value status-active">Active</span>
+          </div>
+        </div>
+      }
+    </div>
+  

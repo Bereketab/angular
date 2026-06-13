@@ -1,0 +1,150 @@
+
+    <div class="settings">
+      <h1>Settings</h1>
+      
+      <div class="settings-container">
+        <!-- Appearance Settings -->
+        <div class="settings-section">
+          <h2>Appearance</h2>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <label>Theme Mode</label>
+              <p>Choose between light and dark theme</p>
+            </div>
+            <div class="setting-control">
+              <div class="theme-toggle-group">
+                <button 
+                  class="theme-option" 
+                  [class.active]="themeService.theme() === 'light'"
+                  (click)="setTheme('light')">
+                  ☀️ Light
+                </button>
+                <button 
+                  class="theme-option" 
+                  [class.active]="themeService.theme() === 'dark'"
+                  (click)="setTheme('dark')">
+                  🌙 Dark
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="settings-section">
+          <h2>Notifications</h2>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <label>Email Notifications</label>
+              <p>Receive email updates about your account</p>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" [(ngModel)]="settings.emailNotifications">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <label>Push Notifications</label>
+              <p>Get real-time notifications in browser</p>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" [(ngModel)]="settings.pushNotifications">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <label>Weekly Digest</label>
+              <p>Receive weekly summary of your activity</p>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" [(ngModel)]="settings.weeklyDigest">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy -->
+        <div class="settings-section">
+          <h2>Privacy</h2>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <label>Profile Visibility</label>
+              <p>Control who can see your profile</p>
+            </div>
+            <div class="setting-control">
+              <select [(ngModel)]="settings.profileVisibility">
+                <option value="public">Public</option>
+                <option value="private">Private</option>
+                <option value="contacts">Only Contacts</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <label>Show Online Status</label>
+              <p>Let others see when you're online</p>
+            </div>
+            <div class="setting-control">
+              <label class="toggle-switch">
+                <input type="checkbox" [(ngModel)]="settings.showOnlineStatus">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="settings-section danger-zone">
+          <h2>Danger Zone</h2>
+          
+          <div class="setting-item">
+            <div class="setting-info">
+              <label>Delete Account</label>
+              <p>Permanently delete your account and all data</p>
+            </div>
+            <div class="setting-control">
+              <button class="btn-danger" (click)="confirmDelete()">Delete Account</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Save Button -->
+        <div class="settings-actions">
+          <button class="btn-primary" (click)="saveSettings()" [disabled]="isSaving()">
+            {{ isSaving() ? 'Saving...' : 'Save Settings' }}
+          </button>
+          @if (saveSuccess()) {
+            <span class="success-message">✓ Settings saved successfully!</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    @if (showDeleteModal()) {
+      <div class="modal-overlay" (click)="closeModal()">
+        <div class="modal" (click)="$event.stopPropagation()">
+          <h3>Delete Account?</h3>
+          <p>This action cannot be undone. All your data will be permanently deleted.</p>
+          <div class="modal-actions">
+            <button class="btn-secondary" (click)="closeModal()">Cancel</button>
+            <button class="btn-danger" (click)="deleteAccount()">Yes, Delete</button>
+          </div>
+        </div>
+      </div>
+    }
+  

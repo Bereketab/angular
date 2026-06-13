@@ -1,0 +1,73 @@
+
+    <div class="user-search-container">
+      <div class="search-header">
+        <h1>Search Users</h1>
+        <p>Start typing to search for users</p>
+      </div>
+
+      <div class="search-box">
+        <input 
+          type="text" 
+          [formControl]="searchControl"
+          placeholder="Search by name or email..."
+          class="search-input">
+        <span class="search-icon">🔍</span>
+        
+        @if (searchControl.value) {
+          <button class="clear-btn" (click)="clearSearch()">✕</button>
+        }
+      </div>
+
+      @if (searchControl.value && searching()) {
+        <div class="loading-results">
+          <div class="spinner-small"></div>
+          <span>Searching...</span>
+        </div>
+      }
+
+      @if (searchResults().length > 0) {
+        <div class="results-container">
+          <div class="results-header">
+            <span>Found {{ searchResults().length }} user(s)</span>
+          </div>
+          
+          <div class="user-cards">
+            @for (user of searchResults(); track user.id) {
+              <div class="user-card" [routerLink]="['/users', user.id]">
+                <div class="user-avatar">
+                  {{ user.name.charAt(0).toUpperCase() }}
+                </div>
+                <div class="user-info">
+                  <h3>{{ user.name }}</h3>
+                  <p>{{ user.email }}</p>
+                  <span class="role-badge" [class]="user.role">{{ user.role }}</span>
+                </div>
+                <div class="arrow">→</div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      @if (searchControl.value && searchResults().length === 0 && !searching()) {
+        <div class="no-results">
+          <span>🔍</span>
+          <h3>No users found</h3>
+          <p>Try searching with a different name or email</p>
+        </div>
+      }
+
+      @if (!searchControl.value) {
+        <div class="initial-state">
+          <span>💡</span>
+          <h3>Start searching</h3>
+          <p>Enter a name or email to find users</p>
+          <div class="example-searches">
+            <small>Try: </small>
+            <button (click)="searchExample('john')">john</button>
+            <button (click)="searchExample('jane')">jane</button>
+            <button (click)="searchExample('developer')">developer</button>
+          </div>
+        </div>
+      }
+    </div>

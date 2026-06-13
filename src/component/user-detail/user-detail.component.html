@@ -1,0 +1,81 @@
+
+    <div class="user-details-container">
+      <div class="back-button">
+        <button (click)="goBack()" class="btn-back">← Back to Users</button>
+      </div>
+
+      @if (loading()) {
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Loading user details...</p>
+        </div>
+      } @else if (user()) {
+        <div class="user-details-card">
+          <div class="user-header">
+            <div class="user-avatar-large">
+              {{ user()!.name.charAt(0).toUpperCase() }}
+            </div>
+            <div class="user-title">
+              <h1>{{ user()!.name }}</h1>
+              <span class="role-badge" [class]="user()!.role">{{ user()!.role }}</span>
+            </div>
+          </div>
+
+          <div class="user-info-grid">
+            <div class="info-item">
+              <label>ID</label>
+              <p>{{ user()!.id }}</p>
+            </div>
+            
+            <div class="info-item">
+              <label>Email Address</label>
+              <p>{{ user()!.email }}</p>
+            </div>
+            
+            <div class="info-item">
+              <label>Role</label>
+              <p>{{ user()!.role | titlecase }}</p>
+            </div>
+            
+            <div class="info-item">
+              <label>Status</label>
+              <p>
+                <span class="status-badge" [class]="user()!.status">
+                  {{ user()!.status || 'active' }}
+                </span>
+              </p>
+            </div>
+            
+            <div class="info-item">
+              <label>Member Since</label>
+              <p>{{ user()!.createdAt | date:'fullDate' }}</p>
+            </div>
+            
+            <div class="info-item">
+              <label>User ID (for API)</label>
+              <code>{{ user()!.id }}</code>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn-edit" (click)="editUser()">✏️ Edit User</button>
+            <button class="btn-delete" (click)="deleteUser()">🗑️ Delete User</button>
+          </div>
+        </div>
+
+        <!-- Route param debug info -->
+        <div class="debug-info">
+          <h4>Route Info:</h4>
+          <p>User ID from URL: <strong>{{ userId() }}</strong></p>
+          <p>Snapshot method used: <code>route.snapshot.paramMap.get('id')</code></p>
+        </div>
+      } @else {
+        <div class="not-found">
+          <span>❌</span>
+          <h2>User Not Found</h2>
+          <p>The user with ID {{ userId() }} does not exist</p>
+          <button routerLink="/users" class="btn-back">View All Users</button>
+        </div>
+      }
+    </div>
+ 

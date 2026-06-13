@@ -1,0 +1,200 @@
+
+    <div class="register-container">
+      <div class="register-card">
+        <div class="register-header">
+          <h1>Create Account</h1>
+          <p>Join us today and get started</p>
+        </div>
+
+        <form #registerForm="ngForm" (ngSubmit)="onSubmit(registerForm)" class="register-form">
+          <!-- Name Field -->
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name"
+              [(ngModel)]="userData.name"
+              #name="ngModel"
+              required
+              minlength="3"
+              maxlength="50"
+              placeholder="John Doe"
+              [class.is-invalid]="name.invalid && name.touched">
+            
+            @if (name.invalid && name.touched) {
+              <div class="error-message">
+                @if (name.errors?.['required']) {
+                  <span>Name is required</span>
+                }
+                @if (name.errors?.['minlength']) {
+                  <span>Name must be at least 3 characters</span>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email"
+              [(ngModel)]="userData.email"
+              #email="ngModel"
+              required
+              email
+              placeholder="john&#64;example.com"
+              [class.is-invalid]="email.invalid && email.touched">
+            
+            @if (email.invalid && email.touched) {
+              <div class="error-message">
+                @if (email.errors?.['required']) {
+                  <span>Email is required</span>
+                }
+                @if (email.errors?.['email']) {
+                  <span>Please enter a valid email address</span>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="password">Password *</label>
+            <input 
+              type="password" 
+              id="password" 
+              name="password"
+              [(ngModel)]="userData.password"
+              #password="ngModel"
+              required
+              minlength="6"
+              pattern="^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{6,}$"
+              placeholder="••••••••"
+              [class.is-invalid]="password.invalid && password.touched">
+            
+            @if (password.invalid && password.touched) {
+              <div class="error-message">
+                @if (password.errors?.['required']) {
+                  <span>Password is required</span>
+                }
+                @if (password.errors?.['minlength']) {
+                  <span>Password must be at least 6 characters</span>
+                }
+                @if (password.errors?.['pattern']) {
+                  <span>Password must contain at least one letter and one number</span>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- Confirm Password Field -->
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password *</label>
+            <input 
+              type="password" 
+              id="confirmPassword" 
+              name="confirmPassword"
+              [(ngModel)]="confirmPassword"
+              #confirmPasswordInput="ngModel"
+              required
+              placeholder="Confirm your password"
+              [class.is-invalid]="(confirmPasswordInput.invalid && confirmPasswordInput.touched) || (confirmPassword && confirmPassword !== userData.password)"
+              (input)="checkPasswordMatch()">
+            
+            @if (confirmPasswordInput.touched && confirmPassword !== userData.password) {
+              <div class="error-message">
+                <span>Passwords do not match</span>
+              </div>
+            }
+          </div>
+
+          <!-- Role Field -->
+          <div class="form-group">
+            <label for="role">Role *</label>
+            <select 
+              id="role" 
+              name="role"
+              [(ngModel)]="userData.role"
+              #role="ngModel"
+              required
+              [class.is-invalid]="role.invalid && role.touched">
+              <option value="" disabled>Select your role</option>
+              <option value="developer">Developer</option>
+              <option value="designer">Designer</option>
+              <option value="manager">Manager</option>
+              <option value="tester">Tester</option>
+            </select>
+            
+            @if (role.invalid && role.touched) {
+              <div class="error-message">
+                <span>Please select a role</span>
+              </div>
+            }
+          </div>
+
+          <!-- Terms & Conditions -->
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input 
+                type="checkbox" 
+                name="acceptTerms"
+                [(ngModel)]="acceptTerms"
+                #terms="ngModel"
+                required>
+              <span>I agree to the <a href="#">Terms and Conditions</a> *</span>
+            </label>
+            
+            @if (terms.invalid && terms.touched) {
+              <div class="error-message">
+                <span>You must accept the terms to continue</span>
+              </div>
+            }
+          </div>
+
+          <!-- Form Summary -->
+          @if (registerForm.submitted && registerForm.invalid) {
+            <div class="form-summary-error">
+              ⚠️ Please fix all errors before submitting
+            </div>
+          }
+
+          <!-- Server Error -->
+          @if (serverError()) {
+            <div class="error-message server-error">
+              ⚠️ {{ serverError() }}
+            </div>
+          }
+
+          <!-- Submit Button -->
+          <button 
+            type="submit" 
+            class="btn-register" 
+            [disabled]="isLoading()">
+            {{ isLoading() ? 'Creating Account...' : 'Register' }}
+          </button>
+
+          <!-- Success Message -->
+          @if (registerSuccess()) {
+            <div class="success-message">
+              ✓ Account created successfully! Redirecting to login...
+            </div>
+          }
+
+          <div class="demo-info">
+            <p>Demo Registration:</p>
+            <code>Name: John Doe<br>
+                   Email: john&#64;example.com<br>
+                   Password: password123<br>
+                   Role: Developer</code>
+          </div>
+        </form>
+
+        <div class="register-footer">
+          <p>Already have an account? <a routerLink="/login">Sign In</a></p>
+        </div>
+      </div>
+    </div>
+  

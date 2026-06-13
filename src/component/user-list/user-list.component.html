@@ -1,0 +1,151 @@
+
+    <div class="user-list-container">
+      <div class="header">
+        <h1>User Management</h1>
+        <div class="search-box">
+          <input 
+            type="text" 
+            [(ngModel)]="searchTerm"
+            (ngModelChange)="onSearchChange($event)"
+            placeholder="Search by name or email..."
+            class="search-input">
+          <span class="search-icon">🔍</span>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-label">Total Users:</span>
+          <span class="stat-value">{{ totalUsers }}</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Current Page:</span>
+          <span class="stat-value">{{ currentPage }} of {{ totalPages }}</span>
+        </div>
+      </div>
+
+      @if (loading()) {
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Loading users...</p>
+        </div>
+      } @else {
+        <div class="table-responsive">
+          <table class="user-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Joined Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of users(); track user.id) {
+                <tr>
+                  <td>{{ user.id }}</td>
+                  <td>
+                    <div class="user-info">
+                      <div class="user-avatar">
+                        {{ user.name.charAt(0).toUpperCase() }}
+                      </div>
+                      <span class="user-name">{{ user.name }}</span>
+                    </div>
+                  </td>
+                  <td>{{ user.email }}</td>
+                  <td>
+                    <span class="role-badge" [class]="user.role">
+                      {{ user.role }}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="status-badge" [class]="user.status">
+                      {{ user.status || 'active' }}
+                    </span>
+                  </td>
+                  <td>{{ user.createdAt | date:'mediumDate' }}</td>
+                  <td>
+                    <div class="action-buttons">
+                      <button class="btn-view" (click)="viewUser(user.id)" title="View">
+                        👁️
+                      </button>
+                      <button class="btn-edit" (click)="editUser(user.id)" title="Edit">
+                        ✏️
+                      </button>
+                      <button class="btn-delete" (click)="deleteUser(user.id)" title="Delete">
+                        🗑️
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="7" class="empty-state">
+                    <div class="empty-message">
+                      <span>📭</span>
+                      <p>No users found</p>
+                      <button class="btn-clear" (click)="clearSearch()">Clear Search</button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button 
+            class="page-btn" 
+            (click)="goToPage(1)"
+            [disabled]="currentPage === 1">
+            ⏮️ First
+          </button>
+          <button 
+            class="page-btn" 
+            (click)="goToPage(currentPage - 1)"
+            [disabled]="currentPage === 1">
+            ◀ Previous
+          </button>
+          
+          <div class="page-numbers">
+            @for (page of getPageNumbers(); track page) {
+              <button 
+                class="page-number" 
+                [class.active]="page === currentPage"
+                (click)="goToPage(page)">
+                {{ page }}
+              </button>
+            }
+          </div>
+          
+          <button 
+            class="page-btn" 
+            (click)="goToPage(currentPage + 1)"
+            [disabled]="currentPage === totalPages">
+            Next ▶
+          </button>
+          <button 
+            class="page-btn" 
+            (click)="goToPage(totalPages)"
+            [disabled]="currentPage === totalPages">
+            Last ⏭️
+          </button>
+        </div>
+
+        <!-- Page Size Selector -->
+        <div class="page-size">
+          <label>Rows per page:</label>
+          <select (change)="onPageSizeChange($event)">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+      }
+    </div>
+  
